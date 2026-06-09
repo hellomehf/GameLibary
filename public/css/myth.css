@@ -1,0 +1,51 @@
+* { box-sizing: border-box; }
+body { margin: 0; min-height: 100vh; background: #030201; color: #F5EDD8; font-family: 'Raleway', sans-serif; }
+a { color: inherit; text-decoration: none; }
+.myth-bg { min-height: 100vh; background: radial-gradient(circle at 50% 15%, rgba(255,152,0,.12), transparent 32%), linear-gradient(175deg, #1a0d05 0%, #0e0804 30%, #060402 55%, #030201 100%); position: relative; overflow-x: hidden; }
+.myth-bg:before { content: ""; position: fixed; inset: 0; pointer-events:none; background: radial-gradient(circle at 50% 80%, rgba(255,120,0,.18), transparent 26%), radial-gradient(circle at center, transparent 40%, rgba(0,0,0,.72)); }
+.myth-auth-image-bg { min-height: 100vh; background-color: #030201; background-image: var(--auth-bg-image); background-size: cover; background-position: center; background-repeat: no-repeat; background-attachment: fixed; position: relative; overflow-x: hidden; }
+.myth-card { background: rgba(8,6,4,0.82); border: 1px solid rgba(255,152,0,0.18); border-radius: 16px; backdrop-filter: blur(20px); box-shadow: 0 8px 40px rgba(0,0,0,0.7), inset 0 1px 0 rgba(255,152,0,0.1); }
+.auth-card { max-width: 420px; border-radius: 22px; position: relative; animation: mythFloat 6s ease-in-out infinite; box-shadow: 0 0 0 1px rgba(255,152,0,0.06), 0 8px 60px rgba(0,0,0,0.8), 0 0 80px rgba(180,70,0,0.12), inset 0 1px 0 rgba(255,152,0,0.1); }
+.auth-card:before { content: ""; position: absolute; top: 0; left: 24px; right: 24px; height: 1px; background: linear-gradient(90deg, transparent, #FF9800, transparent); box-shadow: 0 0 24px rgba(255,152,0,.55); }
+.myth-title { font-family: 'Cinzel', serif; color: #F5EDD8; text-shadow: 0 0 30px rgba(255,152,0,0.25); letter-spacing: .04em; }
+.myth-muted { color: rgba(200,180,140,0.65); }
+.myth-input { width: 100%; background: rgba(255,255,255,0.04); border: 1px solid rgba(255,152,0,0.18); border-radius: 10px; color: #F5EDD8; font-family: 'Raleway', sans-serif; font-size: 13.5px; min-height: 46px; padding: 0 14px; transition: border-color .3s, box-shadow .3s, background .3s; }
+textarea.myth-input { min-height: 120px; padding-top: 12px; }
+.myth-input::placeholder { color: rgba(160,130,80,0.4); }
+.myth-input:focus { border-color: rgba(255,152,0,0.5); box-shadow: 0 0 0 3px rgba(255,152,0,0.1), 0 0 18px rgba(255,152,0,0.08); background: rgba(255,152,0,0.04); outline: none; }
+select.myth-input { color-scheme: dark; background-color: rgba(18,10,5,0.96); }
+select.myth-input option { background: #100804; color: #F5EDD8; }
+select.myth-input option:checked, select.myth-input option:hover { background: #3a1b05; color: #FFB347; }
+.myth-upload { display: grid; grid-template-columns: 46px minmax(0, 1fr) auto; align-items: center; gap: 14px; min-height: 76px; padding: 14px; border: 1px dashed rgba(255,152,0,.38); border-radius: 14px; background: linear-gradient(135deg, rgba(255,152,0,.08), rgba(255,255,255,.025)); cursor: pointer; transition: border-color .25s, background .25s, box-shadow .25s, transform .2s; }
+.myth-upload:hover { border-color: rgba(255,152,0,.72); background: linear-gradient(135deg, rgba(255,152,0,.13), rgba(255,255,255,.035)); box-shadow: 0 0 28px rgba(255,152,0,.12); transform: translateY(-1px); }
+.myth-upload:focus-within { border-color: rgba(255,152,0,.85); box-shadow: 0 0 0 3px rgba(255,152,0,.12), 0 0 24px rgba(255,152,0,.12); }
+.myth-upload-icon { display: grid; place-items: center; width: 46px; height: 46px; border-radius: 12px; border: 1px solid rgba(255,152,0,.28); background: rgba(255,152,0,.1); color: #FFB347; font-size: 22px; box-shadow: inset 0 1px 0 rgba(255,255,255,.06); }
+.myth-upload-title { display: block; overflow: hidden; color: #F5EDD8; font-family: 'Cinzel', serif; font-size: 14px; font-weight: 700; letter-spacing: .08em; text-overflow: ellipsis; text-transform: uppercase; white-space: nowrap; }
+.myth-upload-hint { display: block; margin-top: 4px; color: rgba(200,180,140,.58); font-size: 12px; }
+.myth-upload-action { border: 1px solid rgba(255,152,0,.35); border-radius: 10px; color: #FFB347; font-size: 11px; font-weight: 700; letter-spacing: .12em; padding: 9px 12px; text-transform: uppercase; }
+.myth-form-actions { position: sticky; bottom: 16px; z-index: 15; display: flex; justify-content: flex-end; gap: 12px; padding: 14px; border: 1px solid rgba(255,152,0,.2); border-radius: 16px; background: rgba(8,6,4,.88); backdrop-filter: blur(18px); box-shadow: 0 16px 50px rgba(0,0,0,.55), inset 0 1px 0 rgba(255,152,0,.08); }
+.myth-btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; background: linear-gradient(135deg, #E65C00 0%, #FF9800 50%, #FFB347 100%); color: #1a0a00; font-family: 'Cinzel', serif; font-weight: 700; letter-spacing: 0.18em; text-transform: uppercase; border: none; border-radius: 12px; cursor: pointer; box-shadow: 0 4px 24px rgba(230,92,0,0.4); transition: transform .2s, box-shadow .3s; min-height: 44px; padding: 0 18px; }
+.myth-btn:hover { transform: translateY(-2px); box-shadow: 0 8px 35px rgba(230,92,0,0.6); }
+.myth-btn-ghost { display:inline-flex; align-items:center; justify-content:center; gap:8px; background: transparent; border: 1px solid rgba(255,152,0,0.35); color: rgba(255,152,0,0.8); font-family: 'Raleway', sans-serif; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; border-radius: 10px; cursor: pointer; transition: all .3s; min-height: 40px; padding: 0 14px; }
+.myth-btn-ghost:hover { background: rgba(255,152,0,0.08); border-color: rgba(255,152,0,0.6); color: #FF9800; }
+.myth-divider { height: 1px; background: linear-gradient(90deg, transparent, rgba(255,152,0,0.2), transparent); }
+.myth-section-title { font-family: 'Cinzel', serif; font-size: 11px; font-weight: 600; letter-spacing: 0.25em; text-transform: uppercase; color: rgba(255,152,0,0.7); padding-bottom: 10px; border-bottom: 1px solid rgba(255,152,0,0.12); }
+.badge-status { font-size: 10px; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; padding: 3px 10px; border-radius: 20px; border: 1px solid; font-family: 'Raleway', sans-serif; white-space: nowrap; }
+.badge-playing { color: #FF9800; border-color: rgba(255,152,0,0.4); background: rgba(255,152,0,0.1); }
+.badge-completed { color: #80ff90; border-color: rgba(100,220,120,0.4); background: rgba(100,220,120,0.08); }
+.badge-want_to_play, .badge-wishlist { color: #90c0ff; border-color: rgba(100,160,255,0.4); background: rgba(100,160,255,0.08); }
+.badge-dropped { color: #ff8070; border-color: rgba(255,100,80,0.4); background: rgba(255,100,80,0.08); }
+.badge-on_hold, .badge-onhold { color: rgba(200,180,140,0.7); border-color: rgba(200,180,140,0.3); background: rgba(200,180,140,0.06); }
+.myth-nav { position: sticky; top: 0; z-index: 20; background: rgba(5,3,2,0.92); backdrop-filter: blur(20px); border-bottom: 1px solid rgba(255,152,0,0.1); }
+.nav-link { font-family:'Cinzel',serif; font-size:11px; letter-spacing:.15em; text-transform:uppercase; color: rgba(200,180,140,.68); padding: 24px 8px; border-bottom: 2px solid transparent; }
+.nav-link.active, .nav-link:hover { color:#FF9800; border-bottom-color: rgba(255,152,0,.75); }
+.game-cover { aspect-ratio: 16/9; width:100%; object-fit: cover; background: radial-gradient(circle, rgba(255,152,0,.16), rgba(8,6,4,.95)); }
+.placeholder-cover { aspect-ratio:16/9; display:grid; place-items:center; color:rgba(255,152,0,.45); font-family:'Cinzel'; font-size:42px; background: radial-gradient(circle, rgba(255,152,0,.16), rgba(8,6,4,.95)); }
+.toast { position: fixed; bottom: 24px; left: 50%; transform: translateX(-50%); background: rgba(8,6,4,.96); border: 1px solid rgba(255,152,0,.45); color:#FFB347; border-radius: 14px; padding: 12px 18px; box-shadow: 0 12px 50px rgba(0,0,0,.7); z-index: 50; }
+.ember { position:absolute; width:4px; height:4px; border-radius:999px; background:#FF9800; box-shadow:0 0 14px #FF9800; animation: emberUp 7s linear infinite; opacity:.75; }
+@keyframes mythFloat { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-6px); } }
+@keyframes emberUp { from { transform: translateY(80vh); opacity:0; } 15% { opacity:.8; } to { transform: translateY(-10vh); opacity:0; } }
+::-webkit-scrollbar { width: 6px; }
+::-webkit-scrollbar-track { background: #060402; }
+::-webkit-scrollbar-thumb { background: rgba(255,152,0,0.3); border-radius: 3px; }
+::-webkit-scrollbar-thumb:hover { background: rgba(255,152,0,0.5); }
