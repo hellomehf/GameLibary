@@ -6,7 +6,6 @@ use App\Http\Requests\GameRequest;
 use App\Models\Game;
 use App\Models\Tag;
 use Illuminate\Http\Request;
-use Illuminate\Support\Facades\Storage;
 
 class GameController extends Controller
 {
@@ -42,7 +41,9 @@ class GameController extends Controller
         $data['user_id'] = $request->user()->id;
         $data['is_public'] = $request->boolean('is_public');
         if ($request->hasFile('cover_image')) {
-            $data['cover_image'] = $request->file('cover_image')->store('games/covers', 'public');
+            $file = $request->file('cover_image');
+            $mime = $file->getMimeType();
+            $data['cover_image'] = "data:{$mime};base64," . base64_encode($file->get());
         }
         $game = Game::create($data);
         $game->tags()->sync($data['tags'] ?? []);
@@ -70,10 +71,9 @@ class GameController extends Controller
         $data = $request->validated();
         $data['is_public'] = $request->boolean('is_public');
         if ($request->hasFile('cover_image')) {
-            if ($game->cover_image) {
-                Storage::disk('public')->delete($game->cover_image);
-            }
-            $data['cover_image'] = $request->file('cover_image')->store('games/covers', 'public');
+            $file = $request->file('cover_image');
+            $mime = $file->getMimeType();
+            $data['cover_image'] = "data:{$mime};base64," . base64_encode($file->get());
         }
         $game->update($data);
         $game->tags()->sync($data['tags'] ?? []);
@@ -84,9 +84,6 @@ class GameController extends Controller
     public function destroy(Game $game)
     {
         abort_unless(auth()->id() === $game->user_id, 403);
-        if ($game->cover_image) {
-            Storage::disk('public')->delete($game->cover_image);
-        }
         $game->delete();
 
         return redirect()->route('games.index')->with('success', 'Game moved to the archive.');

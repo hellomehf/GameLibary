@@ -5,6 +5,7 @@ use App\Http\Controllers\Auth\RegisteredUserController;
 use App\Http\Controllers\CollectionController;
 use App\Http\Controllers\DashboardController;
 use App\Http\Controllers\GameController;
+use App\Http\Controllers\GameCoverController;
 use App\Http\Controllers\ProfileController;
 use App\Http\Controllers\ReviewController;
 use App\Http\Controllers\SearchController;
@@ -41,4 +42,5 @@ Route::middleware('auth')->group(function () {
     Route::patch('/profile', [ProfileController::class, 'update'])->name('profile.update');
     Route::get('/search', [SearchController::class, 'index'])->name('search');
     Route::get('/api/user/stats', fn () => response()->json(auth()->user()->game_stats))->name('api.user.stats');
+    Route::get('/api/games/{game}/cover', GameCoverController::class)->name('api.games.cover');
 });
