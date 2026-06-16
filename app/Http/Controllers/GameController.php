@@ -84,6 +84,9 @@ class GameController extends Controller
     public function destroy(Game $game)
     {
         abort_unless(auth()->id() === $game->user_id, 403);
+        if ($game->cover_image) {
+            Storage::disk('public')->delete($game->cover_image);
+        }
         $game->delete();
 
         return redirect()->route('games.index')->with('success', 'Game moved to the archive.');

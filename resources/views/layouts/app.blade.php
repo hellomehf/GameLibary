@@ -26,7 +26,8 @@
         </div>
         <div class="flex items-center gap-3" x-data="{open:false}">
             <button @click="open=!open" class="flex items-center gap-2 text-sm text-orange-100/80">
-                <span class="grid h-9 w-9 place-items-center rounded-full border border-orange-400/50 bg-orange-500/10">{{ substr(auth()->user()->name ?? 'M', 0, 1) }}</span>
+                @if(auth()->user()->avatar)<img class="h-9 w-9 rounded-full border border-orange-400/50 object-cover" src="{{ asset('storage/'.auth()->user()->avatar) }}" alt="" onerror="this.onerror=null;this.style.display='none';this.parentNode.querySelector('.avatar-fallback')?.classList.remove('hidden')">@endif
+                <span class="avatar-fallback grid h-9 w-9 place-items-center rounded-full border border-orange-400/50 bg-orange-500/10 {{ auth()->user()->avatar ? 'hidden' : '' }}">{{ substr(auth()->user()->name ?? 'M', 0, 1) }}</span>
                 <span class="hidden sm:inline">{{ auth()->user()->name ?? 'Guest' }}</span>
             </button>
             <div x-show="open" @click.outside="open=false" x-transition class="myth-card absolute right-5 top-16 w-48 p-2">

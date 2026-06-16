@@ -1,7 +1,7 @@
 @extends('layouts.app')
 @section('content')
 <section class="myth-card overflow-hidden">
-    @if($game->cover_image)<img class="h-72 w-full object-cover opacity-70" src="{{ asset('storage/'.$game->cover_image) }}" alt="{{ $game->title }}">@else<div class="placeholder-cover h-72">MYTH</div>@endif
+    @if($game->cover_image)<img class="h-72 w-full object-cover opacity-70" src="{{ asset('storage/'.$game->cover_image) }}" alt="{{ $game->title }}" onerror="this.onerror=null;this.style.display='none';this.parentNode.querySelector('.placeholder-cover')?.classList.remove('hidden')"><div class="placeholder-cover h-72 hidden">MYTH</div>@else<div class="placeholder-cover h-72">MYTH</div>@endif
     <div class="p-6"><div class="flex flex-wrap items-start justify-between gap-4"><div><h1 class="myth-title text-5xl">{{ $game->title }}</h1><p class="myth-muted mt-2">{{ $game->developer }} {{ $game->publisher ? ' / '.$game->publisher : '' }} {{ $game->release_date ? ' / '.$game->release_date->format('Y') : '' }}</p></div><x-badge :type="$game->status" /></div></div>
 </section>
 <section class="mt-6 grid gap-6 lg:grid-cols-[1fr_340px]">
