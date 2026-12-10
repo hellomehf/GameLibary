@@ -9,7 +9,9 @@ return new class extends Migration
 {
     public function up(): void
     {
-        DB::statement('ALTER TABLE games MODIFY cover_image LONGTEXT NULL');
+        Schema::table('games', function (Blueprint $table) {
+            $table->longText('cover_image')->nullable()->change();
+        });
 
         DB::table('games')->whereNotNull('cover_image')
             ->where('cover_image', 'not like', 'data:%')
@@ -37,6 +39,8 @@ return new class extends Migration
                 ]);
             });
 
-        DB::statement('ALTER TABLE games MODIFY cover_image VARCHAR(255) NULL');
+        Schema::table('games', function (Blueprint $table) {
+            $table->string('cover_image', 255)->nullable()->change();
+        });
     }
 };
