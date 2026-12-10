@@ -42,8 +42,10 @@ class GameController extends Controller
         $data['is_public'] = $request->boolean('is_public');
         if ($request->hasFile('cover_image')) {
             $file = $request->file('cover_image');
-            $mime = $file->getMimeType();
+            $mime = $file->getMimeType() ?: $file->getClientMimeType() ?: 'image/jpeg';
             $data['cover_image'] = "data:{$mime};base64," . base64_encode($file->get());
+        } else {
+            unset($data['cover_image']);
         }
         $game = Game::create($data);
         $game->tags()->sync($data['tags'] ?? []);
@@ -72,8 +74,10 @@ class GameController extends Controller
         $data['is_public'] = $request->boolean('is_public');
         if ($request->hasFile('cover_image')) {
             $file = $request->file('cover_image');
-            $mime = $file->getMimeType();
+            $mime = $file->getMimeType() ?: $file->getClientMimeType() ?: 'image/jpeg';
             $data['cover_image'] = "data:{$mime};base64," . base64_encode($file->get());
+        } else {
+            unset($data['cover_image']);
         }
         $game->update($data);
         $game->tags()->sync($data['tags'] ?? []);

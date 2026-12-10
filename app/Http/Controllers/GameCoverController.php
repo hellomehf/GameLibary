@@ -11,7 +11,7 @@ class GameCoverController extends Controller
         abort_unless($game->is_public || auth()->id() === $game->user_id, 403);
         abort_unless($game->cover_image, 404);
 
-        if (!preg_match('/^data:(image\/\w+);base64,(.+)$/', $game->cover_image, $matches)) {
+        if (!preg_match('/^data:(image\/[\w.+-]+);base64,(.+)$/s', $game->cover_image, $matches)) {
             abort(404);
         }
 
